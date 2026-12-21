@@ -84,7 +84,7 @@
         const prompt = `\r\n$ home${currentPath === '/' ? '' : currentPath} git:(main) ➜ `;
         
         // Filter directories based on current location
-        const allDirectories = ['/coffee', '/projects', '/'];
+        const allDirectories = ['/projects', '/'];
         const directories = allDirectories.filter(dir => {
             if (currentPath === '/') return dir !== '/';
             return dir !== currentPath;
@@ -135,18 +135,9 @@
                     term.clear();
                 } else if (command === 'ls') {
                     if (currentPath === '/') {
-                        term.writeln('coffee/  projects/');
+                        term.writeln('projects/');
                     } else {
                         term.writeln('..');
-                    }
-                } else if (command === 'cd coffee' || command === 'cd /coffee') {
-                    if (currentPath === '/coffee') {
-                        term.writeln('Already here.');
-                    } else {
-                        term.writeln('Navigating to coffee tracker...');
-                        setTimeout(() => {
-                            window.location.href = '/coffee';
-                        }, 500);
                     }
                 } else if (command === 'cd projects' || command === 'cd /projects') {
                     if (currentPath === '/projects') {
@@ -186,7 +177,6 @@
                 
                 // Don't show prompt if we are redirecting
                 const isRedirecting = 
-                    ((command === 'cd /coffee' || command === 'cd coffee') && currentPath !== '/coffee') || 
                     ((command === 'cd /projects' || command === 'cd projects') && currentPath !== '/projects') ||
                     ((command === 'cd /' || command === 'cd ~' || command === 'cd ..') && currentPath !== '/');
                 
