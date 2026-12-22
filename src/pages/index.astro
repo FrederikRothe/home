@@ -5,11 +5,7 @@ import Header from '../components/Header.astro';
 import TechSwapper from '../components/TechSwapper.astro';
 import LandingPageCard from '../components/LandingPageCard.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import coffeeIcon from '../assets/icons/handy-cup-of-coffee.svg';
 import screwIcon from '../assets/icons/handy-screw.svg';
-import { getLatestCoffee } from '../lib/coffeeService';
-
-const latestCoffee = await getLatestCoffee();
 ---
 
 <!doctype html>
@@ -48,35 +44,6 @@ const latestCoffee = await getLatestCoffee();
 					</div>
 
 				</section>
-				<LandingPageCard 
-					title="What's cup?" 
-					expansion="in my"
-					flipper={true}
-					MyIcon={coffeeIcon}
-				>
-					<p class="text-2xl leading-relaxed text-[rgb(var(--gray-dark))]">
-						I'm currently sipping on {latestCoffee ? (
-							<>
-								{latestCoffee.url ? (
-									<a 
-										href={latestCoffee.url} 
-										target="_blank" 
-										rel="noopener noreferrer"
-										class="text-[rgb(var(--black))] font-bold underline decoration-2 underline-offset-4 hover:opacity-70 transition-opacity"
-									>
-										{latestCoffee.name}
-									</a>
-								) : (
-									<span class="text-[rgb(var(--black))] font-bold underline decoration-2 underline-offset-4">
-										{latestCoffee.name}
-									</span>
-								)} from {latestCoffee.roaster}
-							</>
-						) : (
-							<span class="text-[rgb(var(--black))] font-bold underline decoration-2 underline-offset-4">some great coffee</span>
-						)}. I'm always on the lookout for the next great cup, just check out <a href="/coffee" class="text-[rgb(var(--black))] font-bold underline decoration-2 underline-offset-4 hover:opacity-70 transition-opacity">my track record</a>!
-					</p>
-				</LandingPageCard>
 
 				<LandingPageCard 
 					title="Projects" 
